@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Judge Me – AI Jury</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Ambient particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="court-header">
+    <div class="header-emblem">⚖</div>
+    <h1 class="court-title">JUDGE ME</h1>
+    <p class="court-subtitle">The AI Jury &nbsp;·&nbsp; Courtroom of Conscience</p>
+    <div class="header-line"></div>
+  </header>
+
+  <!-- Input Section -->
+  <section class="input-section" id="inputSection">
+    <div class="case-card">
+      <div class="case-id-bar">
+        <span class="case-label">CASE FILE</span>
+        <span class="case-id" id="caseId">GEN-0000</span>
+        <span class="case-label">COURT IN SESSION</span>
+      </div>
+
+      <h2 class="section-heading">Present Your Dilemma</h2>
+      <p class="section-sub">State your case. The court will deliberate.</p>
+
+      <textarea
+        id="dilemmaInput"
+        class="dilemma-input"
+        placeholder="e.g. I ghosted my best friend of 10 years because they missed my wedding. Was I wrong?"
+        rows="5"
+        maxlength="600"
+      ></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 600</div>
+
+      <button class="start-btn" id="startBtn" onclick="startTrial()">
+        <span class="btn-gavel">🔨</span>
+        <span>START TRIAL</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Trial Section -->
+  <section class="trial-section hidden" id="trialSection">
+
+    <!-- Case Banner -->
+    <div class="trial-banner">
+      <span class="banner-label">NOW IN SESSION</span>
+      <span class="banner-case" id="bannerCase">Case #GEN-0000</span>
+      <div class="status-dot"></div>
+    </div>
+
+    <!-- Dilemma Display -->
+    <div class="dilemma-display" id="dilemmaDisplay"></div>
+
+    <!-- Judges Panel -->
+    <div class="judges-row" id="judgesRow">
+
+      <!-- Logic Judge -->
+      <div class="judge-card" id="judgeLogic" data-judge="logic">
+        <div class="judge-robe robe-logic"></div>
+        <div class="judge-icon-wrap">
+          <div class="judge-icon">🧠</div>
+        </div>
+        <h3 class="judge-name">JUDGE LOGOS</h3>
+        <p class="judge-title">The Logic Arbiter</p>
+        <div class="judge-stance" id="stanceLogic">—</div>
+        <div class="judge-speech" id="speechLogic">
+          <span class="speech-text"></span>
+          <span class="cursor">▌</span>
+        </div>
+        <div class="judge-score hidden" id="scoreLogic">
+          <span class="score-label">CONVICTION</span>
+          <div class="score-bar"><div class="score-fill fill-logic"></div></div>
+        </div>
+      </div>
+
+      <!-- Emotion Judge -->
+      <div class="judge-card" id="judgeEmotion" data-judge="emotion">
+        <div class="judge-robe robe-emotion"></div>
+        <div class="judge-icon-wrap">
+          <div class="judge-icon">❤️</div>
+        </div>
+        <h3 class="judge-name">JUDGE PATHOS</h3>
+        <p class="judge-title">The Empathy Counselor</p>
+        <div class="judge-stance" id="stanceEmotion">—</div>
+        <div class="judge-speech" id="speechEmotion">
+          <span class="speech-text"></span>
+          <span class="cursor">▌</span>
+        </div>
+        <div class="judge-score hidden" id="scoreEmotion">
+          <span class="score-label">CONVICTION</span>
+          <div class="score-bar"><div class="score-fill fill-emotion"></div></div>
+        </div>
+      </div>
+
+      <!-- Society Judge -->
+      <div class="judge-card" id="judgeSociety" data-judge="society">
+        <div class="judge-robe robe-society"></div>
+        <div class="judge-icon-wrap">
+          <div class="judge-icon">🌐</div>
+        </div>
+        <h3 class="judge-name">JUDGE ETHOS</h3>
+        <p class="judge-title">The Social Conscience</p>
+        <div class="judge-stance" id="stanceSociety">—</div>
+        <div class="judge-speech" id="speechSociety">
+          <span class="speech-text"></span>
+          <span class="cursor">▌</span>
+        </div>
+        <div class="judge-score hidden" id="scoreSociety">
+          <span class="score-label">CONVICTION</span>
+          <div class="score-bar"><div class="score-fill fill-society"></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disagreement Meter -->
+    <div class="meter-section hidden" id="meterSection">
+      <p class="meter-label">JURY DISAGREEMENT METER</p>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+        <div class="meter-needle" id="meterNeedle"></div>
+      </div>
+      <div class="meter-ticks">
+        <span>UNANIMOUS</span>
+        <span>SPLIT</span>
+        <span>DIVIDED</span>
+      </div>
+    </div>
+
+    <!-- Deliberation -->
+    <div class="deliberation hidden" id="deliberation">
+      <div class="deliberation-icon">⚖</div>
+      <p class="deliberation-text">The jury is deliberating…</p>
+      <div class="deliberation-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Final Verdict -->
+    <div class="verdict-section hidden" id="verdictSection">
+      <div class="verdict-gavel" id="verdictGavel">🔨</div>
+      <div class="verdict-curtain" id="verdictCurtain">
+        <p class="verdict-header">THE COURT FINDS —</p>
+        <div class="verdict-badge" id="verdictBadge">
+          <span id="verdictLabel">VERDICT</span>
+        </div>
+        <div class="verdict-summary" id="verdictSummary"></div>
+        <div class="verdict-breakdown" id="verdictBreakdown">
+          <span id="breakL"></span>
+          <span id="breakE"></span>
+          <span id="breakS"></span>
+        </div>
+      </div>
+
+      <div class="verdict-actions">
+        <button class="action-btn retry-btn" onclick="resetTrial()">↺ NEW CASE</button>
+        <button class="action-btn share-btn" onclick="shareVerdict()">⬡ SHARE VERDICT</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Audio (user must supply files in assets/) -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg"/>
+  </audio>
+  <audio id="gavelSound">
+    <source src="assets/gavel.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
